@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmileCare: AI receptionist + clinic dashboard | Case study by Mohamed Hassan</title>
+  <meta name="claude:search" content="A case study page about an AI receptionist for a dental clinic built with n8n, Telegram and PostgreSQL. It has a replay of chat conversations, an architecture diagram and a gallery of dashboard and workflow screenshots. Teal and navy portfolio style.">
+  <meta name="description" content="Case study: a 24/7 AI receptionist on Telegram for a dental clinic, built with n8n, PostgreSQL and a role-based Node.js dashboard.">
+  <meta name="author" content="Mohamed Hassan">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SmileCare: AI receptionist + clinic dashboard">
+  <meta property="og:description" content="Case study: a 24/7 AI receptionist on Telegram for a dental clinic, built with n8n, PostgreSQL and a role-based dashboard.">
+  <meta property="og:image" content="https://mohamed-hassanbdm.github.io/case-studies/smilecare/images/05-doctor1-overview.png">
+  <meta property="og:url" content="https://mohamed-hassanbdm.github.io/case-studies/smilecare/">
+  <link rel="canonical" href="https://mohamed-hassanbdm.github.io/case-studies/smilecare/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/case-study.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="../../index.html" aria-label="Mohamed Hassan, home">
+        <span class="brand__mark" aria-hidden="true">MH</span>
+        <span class="brand__name">Mohamed Hassan</span>
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="../../index.html#work">← All work</a>
+        <a class="nav-hide-sm" href="#solution">Solution</a>
+        <a class="nav-hide-sm" href="#replay">Live demo</a>
+        <a class="nav-hide-sm" href="#how">How it works</a>
+        <a href="../../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Case study · Dental clinic automation</p>
+          <h1>SmileCare: AI receptionist + clinic dashboard for a dental clinic</h1>
+          <p class="lead">A Telegram assistant that books, cancels and reschedules appointments in Egyptian Arabic or English, backed by a real database and a dashboard for reception and doctors.</p>
+          <dl class="chips">
+            <div class="chip"><dt>Role</dt><dd>Solution designer &amp; builder: business analysis, n8n automation, backend + dashboard</dd></div>
+            <div class="chip"><dt>Stack</dt><dd>n8n · Telegram Bot API · AI Agent (LLM) with tools · PostgreSQL · Node.js/Express · Docker</dd></div>
+            <div class="chip chip--status"><dt>Status</dt><dd>Working demo, tested end to end on real Telegram (demo data only)</dd></div>
+          </dl>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#replay">Watch the bot in action</a>
+            <a class="btn" href="#gallery">See screenshots</a>
+          </div>
+        </div>
+        <figure class="hero__shot">
+          <img src="images/05-doctor1-overview.png" alt="SmileCare dashboard overview for Dr. Demo One with booking stats" width="2495" height="1212">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Problem -->
+    <section class="section" id="problem">
+      <div class="wrap narrow">
+        <p class="eyebrow">The problem</p>
+        <h2>Bookings live in phone calls and WhatsApp chats</h2>
+        <p>Small dental clinics in Egypt run bookings over phone and WhatsApp. Reception is busy, messages arrive after hours, patients forget appointments, and doctors start the day without a clear schedule.</p>
+        <p class="callout">Every no-show is lost revenue.</p>
+      </div>
+    </section>
+
+    <!-- 3. Solution -->
+    <section class="section section--tint" id="solution">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">The solution</p>
+          <h2>A 24/7 AI receptionist connected to a real system</h2>
+          <p>Patients chat with the assistant on Telegram in Egyptian Arabic or English. Behind it sit a PostgreSQL database and a role-based dashboard, so the clinic sees every booking in one place.</p>
+        </div>
+        <ul class="cards">
+          <li class="card"><span class="card__icon" aria-hidden="true">💬</span><h3>Patients self-serve</h3><p>Ask about services and prices, book, cancel, and see upcoming appointments, any time of day.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">🛡️</span><h3>Booking safety</h3><p>The bot shows a summary first; nothing is booked until the patient presses Confirm. Double bookings, 10-minute gaps, Fridays and clinic hours are enforced by the database and API, not by the AI.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">📐</span><h3>Business rules</h3><p>Orthodontic Consultation is only booked with the orthodontist. If a patient asks for another doctor, the bot explains why and offers the right one.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">⏰</span><h3>Reminders</h3><p>Each doctor gets the day's schedule at 08:00. Each patient gets a reminder 3 hours before the appointment.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">🔁</span><h3>Reschedule flow</h3><p>When reception moves an appointment, the patient is notified within a minute with OK / Not OK buttons. If they refuse, the old slot stays booked until a new one is confirmed, then the old one is cancelled in the same transaction.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">🔐</span><h3>Role-based dashboard</h3><p>Reception manages all bookings. Each doctor sees only their own schedule and cannot edit it. A badge flags patients who rejected a change.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Chat replay -->
+    <section class="section" id="replay">
+      <div class="wrap replay">
+        <div class="replay__intro">
+          <p class="eyebrow">Interactive replay</p>
+          <h2>See a real conversation</h2>
+          <p>The messages follow the bot's real replies from testing on Telegram, in Egyptian Arabic, with an English translation under each one. Demo names and numbers only.</p>
+          <div class="tabs" role="tablist" aria-label="Conversation">
+            <button class="tab" role="tab" id="tab-booking" aria-controls="phone" aria-selected="true" data-chat="booking">Booking</button>
+            <button class="tab" role="tab" id="tab-rule" aria-controls="phone" aria-selected="false" data-chat="rule">Business rule</button>
+            <button class="tab" role="tab" id="tab-reschedule" aria-controls="phone" aria-selected="false" data-chat="reschedule">Reschedule</button>
+          </div>
+          <p class="replay__desc" id="chat-desc"></p>
+          <button class="btn btn--primary" id="play-btn" type="button">▶ Play</button>
+        </div>
+        <div class="phone" id="phone" role="tabpanel" aria-labelledby="tab-booking">
+          <div class="phone__bar">
+            <span class="phone__avatar" aria-hidden="true">S</span>
+            <div><strong>Smiley · SmileCare</strong><small id="phone-status">bot</small></div>
+          </div>
+          <ol class="chat" id="chat" aria-live="polite"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. How it works -->
+    <section class="section section--tint" id="how">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">How it works</p>
+          <h2>One database, two front doors</h2>
+          <p>Patients come in through Telegram, staff through the dashboard. Both read and write the same PostgreSQL database, and three scheduled workflows handle everything time-based.</p>
+        </div>
+        <div class="arch" role="img" aria-label="Architecture: Telegram connects to the n8n main bot, which uses PostgreSQL. The dashboard, a Node.js API and web UI, also uses PostgreSQL. Three scheduled n8n workflows read the database and send Telegram messages.">
+          <div class="arch__row">
+            <div class="node node--tg"><strong>Telegram</strong><span>Patients &amp; doctors</span></div>
+            <div class="arrow" aria-hidden="true"></div>
+            <div class="node node--n8n"><strong>n8n main bot</strong><span>AI Agent + booking tools + button handler</span></div>
+            <div class="arrow" aria-hidden="true"></div>
+            <div class="node node--db"><strong>PostgreSQL</strong><span>Bookings, rules, chat memory</span></div>
+            <div class="arrow arrow--back" aria-hidden="true"></div>
+            <div class="node node--dash"><strong>Dashboard</strong><span>Node.js API + web UI</span></div>
+          </div>
+          <div class="arch__sched">
+            <p class="arch__label">Scheduled n8n workflows</p>
+            <div class="sched">
+              <div class="node node--small"><strong>Daily Doctor Schedule</strong><span>08:00 every day</span></div>
+              <div class="node node--small"><strong>Patient Reminders</strong><span>3 hours before</span></div>
+              <div class="node node--small"><strong>Reschedule Notifications</strong><span>Every minute</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="note narrow">Every message the system sends is written to the bot's chat memory, so the AI knows when a booking was confirmed or a reminder was sent.</p>
+      </div>
+    </section>
+
+    <!-- 6. Decisions -->
+    <section class="section" id="decisions">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">Key decisions</p>
+          <h2>Why it can be trusted with real bookings</h2>
+        </div>
+        <ol class="decisions">
+          <li><h3>AI talks, the database decides</h3><p>The LLM never writes bookings directly. Its tools call validated SQL, and the patient confirms with a button.</p></li>
+          <li><h3>Idempotent schedulers</h3><p>Each reminder has a claim key and is marked sent only after Telegram confirms delivery, so nothing is sent twice.</p></li>
+          <li><h3>Least privilege</h3><p>Minimal database rights. Doctors are read-only. Login is rate-limited (10 tries per 15 minutes) and protected with CSRF tokens.</p></li>
+          <li><h3>Fixed wording where it matters</h3><p>The greeting and business rules are pinned, after tests showed free-form AI greetings could contain mistakes.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Gallery -->
+    <section class="section section--tint" id="gallery">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">Screenshots</p>
+          <h2>The working demo</h2>
+          <p>Click any screenshot to enlarge it.</p>
+        </div>
+        <div id="gallery-groups"></div>
+      </div>
+    </section>
+
+    <!-- 8. Results -->
+    <section class="section" id="results">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">Results (demo)</p>
+          <h2>What was proven</h2>
+        </div>
+        <ul class="stats">
+          <li><strong>End to end</strong><span>Booking tested on real Telegram</span></li>
+          <li><strong>Automatic</strong><span>Doctor schedule and patient reminders delivered (verified 21 Dec 2026)</span></li>
+          <li><strong>21 / 21</strong><span>Dashboard API tests passing</span></li>
+          <li><strong>~380 MB</strong><span>RAM for 4 containers on a laptop; ready to move to a 24/7 VPS</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. Next -->
+    <section class="section section--tint" id="next">
+      <div class="wrap narrow">
+        <p class="eyebrow">Next for a real clinic</p>
+        <h2>From demo to production</h2>
+        <ul class="ticks">
+          <li>WhatsApp Business channel</li>
+          <li>VPS deployment with backups and monitoring</li>
+          <li>Clinic-specific services and prices</li>
+          <li>Monthly no-show report</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. Footer -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div>
+        <strong>Mohamed Hassan</strong>
+        <span class="muted">AI Business Automation &amp; Solutions Consultant</span>
+        <small>© <span data-year>2026</span> Mohamed Hassan</small>
+      </div>
+      <div class="footer__links">
+        <a class="btn" href="../../index.html#work">← All work</a>
+        <a class="btn btn--primary" href="https://www.linkedin.com/in/mohamed-hassanbdm/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+    <button class="lightbox__close" type="button" aria-label="Close">✕</button>
+    <img id="lightbox-img" alt="">
+    <p id="lightbox-cap"></p>
+  </dialog>
+
+  <script src="../../assets/js/site.js"></script>
+  <script src="script.js"></script>
+  <script src="../../assets/js/case-study.js"></script>
+</body>
+</html>
