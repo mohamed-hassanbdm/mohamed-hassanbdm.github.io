@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SmileCare: AI receptionist + clinic dashboard | Case study by Mohamed Hassan</title>
-  <meta name="claude:search" content="A case study page about an AI receptionist for a dental clinic built with n8n, Telegram and PostgreSQL. It has a replay of chat conversations, an architecture diagram and a gallery of dashboard and workflow screenshots. Teal and navy portfolio style.">
-  <meta name="description" content="Case study: a 24/7 AI receptionist on Telegram for a dental clinic, built with n8n, PostgreSQL and a role-based Node.js dashboard.">
+  <meta name="claude:search" content="A case study page about an AI receptionist for a dental clinic built with n8n, a messaging channel and PostgreSQL. It has a replay of chat conversations, an architecture diagram and a gallery of dashboard and workflow screenshots. Teal and navy portfolio style.">
+  <meta name="description" content="Case study: a 24/7 AI chat receptionist for a dental clinic, built with n8n, PostgreSQL and a role-based Node.js dashboard.">
   <meta name="author" content="Mohamed Hassan">
   <meta property="og:type" content="article">
   <meta property="og:title" content="SmileCare: AI receptionist + clinic dashboard">
-  <meta property="og:description" content="Case study: a 24/7 AI receptionist on Telegram for a dental clinic, built with n8n, PostgreSQL and a role-based dashboard.">
+  <meta property="og:description" content="Case study: a 24/7 AI chat receptionist for a dental clinic, built with n8n, PostgreSQL and a role-based dashboard.">
   <meta property="og:image" content="https://mohamed-hassanbdm.github.io/case-studies/smilecare/images/05-doctor1-overview.png">
   <meta property="og:url" content="https://mohamed-hassanbdm.github.io/case-studies/smilecare/">
   <link rel="canonical" href="https://mohamed-hassanbdm.github.io/case-studies/smilecare/">
@@ -45,11 +45,11 @@
         <div class="hero__text">
           <p class="eyebrow">Case study · Dental clinic automation</p>
           <h1>SmileCare: AI receptionist + clinic dashboard for a dental clinic</h1>
-          <p class="lead">A Telegram assistant that books, cancels and reschedules appointments in Egyptian Arabic or English, backed by a real database and a dashboard for reception and doctors.</p>
+          <p class="lead">An AI chat assistant that books, cancels and reschedules appointments in Egyptian Arabic or English, backed by a real database and a dashboard for reception and doctors.</p>
           <dl class="chips">
             <div class="chip"><dt>Role</dt><dd>Solution designer &amp; builder: business analysis, n8n automation, backend + dashboard</dd></div>
-            <div class="chip"><dt>Stack</dt><dd>n8n · Telegram Bot API · AI Agent (LLM) with tools · PostgreSQL · Node.js/Express · Docker</dd></div>
-            <div class="chip chip--status"><dt>Status</dt><dd>Working demo, tested end to end on real Telegram (demo data only)</dd></div>
+            <div class="chip"><dt>Stack</dt><dd>n8n · Messaging channel integration · AI Agent (LLM) with tools · PostgreSQL · Node.js/Express · Docker</dd></div>
+            <div class="chip chip--status"><dt>Status</dt><dd>Working demo, tested end to end on a real messaging channel (demo data only)</dd></div>
           </dl>
           <div class="hero__cta">
             <a class="btn btn--primary" href="#replay">Watch the bot in action</a>
@@ -78,7 +78,7 @@
         <div class="narrow">
           <p class="eyebrow">The solution</p>
           <h2>A 24/7 AI receptionist connected to a real system</h2>
-          <p>Patients chat with the assistant on Telegram in Egyptian Arabic or English. Behind it sit a PostgreSQL database and a role-based dashboard, so the clinic sees every booking in one place.</p>
+          <p>Patients chat with the assistant in Egyptian Arabic or English. Behind it sit a PostgreSQL database and a role-based dashboard, so the clinic sees every booking in one place.</p>
         </div>
         <ul class="cards">
           <li class="card"><span class="card__icon" aria-hidden="true">💬</span><h3>Patients self-serve</h3><p>Ask about services and prices, book, cancel, and see upcoming appointments, any time of day.</p></li>
@@ -111,7 +111,7 @@
           <li class="impact__after">
             <h3>After automation <span>Automated</span></h3>
             <ul>
-              <li>Patients book, cancel and reschedule on Telegram 24/7, confirmed with a button.</li>
+              <li>Patients book, cancel and reschedule by chat 24/7, confirmed with a button.</li>
               <li>The database enforces clinic hours, gaps and doctor rules; reception sees everything on the dashboard.</li>
               <li>Doctors get their schedule at 08:00; patients get a reminder 3 hours before.</li>
               <li>A moved appointment reaches the patient within a minute, with OK / Not OK buttons.</li>
@@ -120,7 +120,7 @@
           <li class="impact__proven">
             <h3>Proven in testing <span>Demo</span></h3>
             <ul>
-              <li>Booking tested end to end on real Telegram.</li>
+              <li>Booking tested end to end on a real messaging channel.</li>
               <li>Doctor schedule and patient reminders delivered automatically (verified 21 Dec 2026).</li>
               <li>21 / 21 dashboard API tests passing.</li>
               <li>Runs in about 380 MB of RAM (4 containers) on a laptop.</li>
@@ -145,7 +145,7 @@
         <div class="replay__intro">
           <p class="eyebrow">Interactive replay</p>
           <h2>See a real conversation</h2>
-          <p>The messages follow the bot's real replies from testing on Telegram, in Egyptian Arabic, with an English translation under each one. Demo names and numbers only.</p>
+          <p>The messages follow the bot's real replies from testing on a real chat channel, in Egyptian Arabic, with an English translation under each one. Demo names and numbers only.</p>
           <div class="tabs" role="tablist" aria-label="Conversation">
             <button class="tab" role="tab" id="tab-booking" aria-controls="phone" aria-selected="true" data-chat="booking">Booking</button>
             <button class="tab" role="tab" id="tab-rule" aria-controls="phone" aria-selected="false" data-chat="rule">Business rule</button>
@@ -170,11 +170,11 @@
         <div class="narrow">
           <p class="eyebrow">How it works</p>
           <h2>One database, two front doors</h2>
-          <p>Patients come in through Telegram, staff through the dashboard. Both read and write the same PostgreSQL database, and three scheduled workflows handle everything time-based.</p>
+          <p>Patients come in through the messaging channel, staff through the dashboard. Both read and write the same PostgreSQL database, and three scheduled workflows handle everything time-based.</p>
         </div>
-        <div class="arch" role="img" aria-label="Architecture: Telegram connects to the n8n main bot, which uses PostgreSQL. The dashboard, a Node.js API and web UI, also uses PostgreSQL. Three scheduled n8n workflows read the database and send Telegram messages.">
+        <div class="arch" role="img" aria-label="Architecture: the messaging channel connects to the n8n main bot, which uses PostgreSQL. The dashboard, a Node.js API and web UI, also uses PostgreSQL. Three scheduled n8n workflows read the database and send chat messages.">
           <div class="arch__row">
-            <div class="node node--tg"><strong>Telegram</strong><span>Patients &amp; doctors</span></div>
+            <div class="node node--tg"><strong>Messaging channel</strong><span>Patients &amp; doctors</span></div>
             <div class="arrow" aria-hidden="true"></div>
             <div class="node node--n8n"><strong>n8n main bot</strong><span>AI Agent + booking tools + button handler</span></div>
             <div class="arrow" aria-hidden="true"></div>
@@ -204,7 +204,7 @@
         </div>
         <ol class="decisions">
           <li><h3>AI talks, the database decides</h3><p>The LLM never writes bookings directly. Its tools call validated SQL, and the patient confirms with a button.</p></li>
-          <li><h3>Idempotent schedulers</h3><p>Each reminder has a claim key and is marked sent only after Telegram confirms delivery, so nothing is sent twice.</p></li>
+          <li><h3>Idempotent schedulers</h3><p>Each reminder has a claim key and is marked sent only after the messaging channel confirms delivery, so nothing is sent twice.</p></li>
           <li><h3>Least privilege</h3><p>Minimal database rights. Doctors are read-only. Login is rate-limited (10 tries per 15 minutes) and protected with CSRF tokens.</p></li>
           <li><h3>Fixed wording where it matters</h3><p>The greeting and business rules are pinned, after tests showed free-form AI greetings could contain mistakes.</p></li>
         </ol>
@@ -231,7 +231,7 @@
           <h2>What was proven</h2>
         </div>
         <ul class="stats">
-          <li><strong>End to end</strong><span>Booking tested on real Telegram</span></li>
+          <li><strong>End to end</strong><span>Booking tested on a real messaging channel</span></li>
           <li><strong>Automatic</strong><span>Doctor schedule and patient reminders delivered (verified 21 Dec 2026)</span></li>
           <li><strong>21 / 21</strong><span>Dashboard API tests passing</span></li>
           <li><strong>~380 MB</strong><span>RAM for 4 containers. Runs on a laptop today; the next step for a real clinic is a 24/7 VPS with security hardening, backups and monitoring.</span></li>

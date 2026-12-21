@@ -1,5 +1,5 @@
 // Tech World case study data: chat replay and gallery. Behaviour lives in assets/js/case-study.js.
-// Messages are copied from the redacted Telegram screenshots of the tests. The test customer's
+// Messages are copied from the redacted chat screenshots of the tests. The test customer's
 // name, phone and address are left out; demo products and prices only.
 (() => {
   const RECEIVED = 'استلمت الطلب ✅';
@@ -45,7 +45,7 @@
       ]
     },
     post: {
-      desc: 'The owner publishes a Facebook post from Telegram. Nothing goes out before a preview and a one-time confirm code.',
+      desc: 'The owner publishes a Facebook post from the chat. Nothing goes out before a preview and a one-time confirm code.',
       steps: [
         { from: 'user', text: '/post Facebook now' },
         { from: 'bot', ar: 'PREVIEW — جاهز للموافقة (لم يتم النشر بعد)\nPlatform: FACEBOOK\nMode: نشر فوري (Publish Now)\nImage: بدون صورة (نص فقط)\n\nالنص النهائي:\n🔥 عرض لفترة محدودة من Tech World! 🔥\n\nاستمتع بخصم 10% على جميع المنتجات في المتجر! لا تفوت الفرصة لتطوير أجهزتك واقتناء أحدث التقنيات بأسعار مميزة.\n\nزورونا الآن واكتشفوا كل ما هو جديد! 💻📱\n\n#TechWorld #تسوق_أونلاين #تكنولوجيا #عروض #خصومات\n\nللموافقة والنشر ابعت:\n/confirm 453087\nللإلغاء: /cancel',
@@ -62,7 +62,7 @@
         { from: 'user', ar: 'عايز اتواصل مع الاونر', en: 'I want to talk to the owner.' },
         { sys: 'In the owner\'s chat' },
         { from: 'bot', ar: 'تنبيه: عميل تليجرام محتاج متابعة فورية!\nالعميل: ▇▇▇▇\nتليجرام: ▇▇▇▇\nطلب: ▇▇▇▇\nالسبب: العميل يطلب التواصل مع المالك لحل مشكلة في الأوردر.\nالمطلوب: التواصل مع العميل بخصوص مشكلة في الأوردر وطلب العميل التواصل مع المالك.\nرسالة العميل: عايز اتواصل مع الاونر',
-          en: 'Alert: a Telegram customer needs follow-up now. Customer, Telegram account and order (hidden here), the reason, the action required, and the customer\'s own words.' },
+          en: 'Alert: a chat customer needs follow-up now. Customer, chat account and order (hidden here), the reason, the action required, and the customer\'s own words.' },
         { sys: 'Later, back in the customer\'s chat' },
         { from: 'user', ar: 'تمام تم التواصل معايا من الإدارة و المشكلة اتحلت', en: 'OK, the management contacted me and the problem is solved.' },
         { from: 'bot', ar: 'الحمد لله، مبسوط جداً إن المشكلة اتحلت. شكراً لتواصلك معانا، وأنا موجود دايماً لو احتجتي أي حاجة تانية في المستقبل. نورتي Tech World!',
@@ -80,7 +80,7 @@
       ['02-dashboard-dark.jpg', 'The same dashboard in dark mode'],
       ['03-dashboard-orders-stock.jpg', 'Latest orders with order and delivery status, and stock (lowest first)']
     ]},
-    { title: 'Telegram', cls: 'gal--3', chat: true, items: [
+    { title: 'Chat', cls: 'gal--3', chat: true, items: [
       ['04-owner-sales-report.png', '/sales: every confirmed order and the revenue total, straight from SQL'],
       ['05-owner-stock-report.png', '/stock: quantity, price, units and stock value'],
       ['06-owner-facebook-publish.png', 'Post preview, /confirm code, then a real publish through Buffer'],

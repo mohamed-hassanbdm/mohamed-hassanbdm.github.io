@@ -1,4 +1,4 @@
-// Shared case-study behaviour: Telegram-style chat replay + screenshot gallery with lightbox.
+// Shared case-study behaviour: chat replay + screenshot gallery with lightbox.
 // Each page defines window.CASE_STUDY = { chats, first, groups } in its own data script before this file.
 (() => {
   'use strict';

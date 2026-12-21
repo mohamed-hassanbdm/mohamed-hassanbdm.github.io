@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tech World: E-commerce operations automation | Case study by Mohamed Hassan</title>
-  <meta name="claude:search" content="A case study page about automating an online electronics store with n8n: an AI sales assistant on Telegram, automatic order processing, stock alerts, delivery confirmation, social media publishing and an owner dashboard. It has a chat replay, an architecture diagram and a screenshot gallery. Teal and navy portfolio style.">
-  <meta name="description" content="Case study: an AI sales assistant on Telegram plus automated order processing, inventory, delivery updates and social publishing for an e-commerce business, built with n8n and PostgreSQL.">
+  <meta name="claude:search" content="A case study page about automating an online electronics store with n8n: an AI chat sales assistant, automatic order processing, stock alerts, delivery confirmation, social media publishing and an owner dashboard. It has a chat replay, an architecture diagram and a screenshot gallery. Teal and navy portfolio style.">
+  <meta name="description" content="Case study: an AI chat sales assistant plus automated order processing, inventory, delivery updates and social publishing for an e-commerce business, built with n8n and PostgreSQL.">
   <meta name="author" content="Mohamed Hassan">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Tech World: E-commerce operations automation">
-  <meta property="og:description" content="An AI sales assistant on Telegram plus automated orders, inventory, delivery updates and social publishing, with an owner dashboard and error monitoring.">
+  <meta property="og:description" content="An AI chat sales assistant plus automated orders, inventory, delivery updates and social publishing, with an owner dashboard and error monitoring.">
   <meta property="og:image" content="https://mohamed-hassanbdm.github.io/case-studies/techworld/images/01-dashboard-light.jpg">
   <meta property="og:url" content="https://mohamed-hassanbdm.github.io/case-studies/techworld/">
   <link rel="canonical" href="https://mohamed-hassanbdm.github.io/case-studies/techworld/">
@@ -45,11 +45,11 @@
         <div class="hero__text">
           <p class="eyebrow">Case study · E-commerce automation</p>
           <h1>Tech World: E-commerce operations automation</h1>
-          <p class="lead">An AI sales assistant on Telegram, plus automated order processing, inventory, delivery updates and social media publishing for an online electronics store, with an owner dashboard and error monitoring.</p>
+          <p class="lead">An AI chat sales assistant, plus automated order processing, inventory, delivery updates and social media publishing for an online electronics store, with an owner dashboard and error monitoring.</p>
           <dl class="chips">
             <div class="chip"><dt>Role</dt><dd>Solution designer &amp; builder: process analysis, n8n workflows, AI agents, database and dashboard</dd></div>
-            <div class="chip"><dt>Stack</dt><dd>n8n · Telegram Bot API · Google Gemini (AI agents with SQL tools) · PostgreSQL · Buffer API · Docker</dd></div>
-            <div class="chip chip--status"><dt>Status</dt><dd>Portfolio project. Working demo with demo data, tested end to end on real Telegram</dd></div>
+            <div class="chip"><dt>Stack</dt><dd>n8n · Messaging channel integration · Google Gemini (AI agents with SQL tools) · PostgreSQL · Buffer API · Docker</dd></div>
+            <div class="chip chip--status"><dt>Status</dt><dd>Portfolio project. Working demo with demo data, tested end to end on a real messaging channel</dd></div>
           </dl>
           <div class="hero__cta">
             <a class="btn btn--primary" href="#replay">Watch the bot in action</a>
@@ -86,10 +86,10 @@
           <li class="card"><span class="card__icon" aria-hidden="true">📉</span><h3>Inventory updates</h3><p>Stock changes with every confirmed order. A daily alert lists products at or below their own low-stock threshold.</p></li>
           <li class="card"><span class="card__icon" aria-hidden="true">✅</span><h3>One-tap delivery confirmation</h3><p>The customer gets an "I received my order" button. One tap marks the order Delivered and tells the owner.</p></li>
           <li class="card"><span class="card__icon" aria-hidden="true">🧑‍💼</span><h3>Human handoff</h3><p>Complaints or "I want a person" create a follow-up and an instant owner alert. A daily digest keeps reminding until it is closed.</p></li>
-          <li class="card"><span class="card__icon" aria-hidden="true">📣</span><h3>Social media publishing</h3><p>The owner drafts a Facebook or Instagram post in Telegram and publishes it through Buffer after a preview and a confirm code.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">📣</span><h3>Social media publishing</h3><p>The owner drafts a Facebook or Instagram post in the chat and publishes it through Buffer after a preview and a confirm code.</p></li>
           <li class="card"><span class="card__icon" aria-hidden="true">📊</span><h3>Owner reports and dashboard</h3><p>/sales, /stock, /orders, /customers and /followups in the same bot, plus a live read-only dashboard in the browser.</p></li>
-          <li class="card"><span class="card__icon" aria-hidden="true">🚨</span><h3>Error monitor</h3><p>Every workflow reports failures to the owner on Telegram within seconds, with the workflow, node and reason.</p></li>
-          <li class="card"><span class="card__icon" aria-hidden="true">🔐</span><h3>Secure by design</h3><p>Owner commands only work from the owner's Telegram ID, customers never see stock counts or other people's orders, and all SQL is parameterized.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">🚨</span><h3>Error monitor</h3><p>Every workflow reports failures to the owner by chat within seconds, with the workflow, node and reason.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">🔐</span><h3>Secure by design</h3><p>Owner commands only work from the owner's chat account, customers never see stock counts or other people's orders, and all SQL is parameterized.</p></li>
         </ul>
       </div>
     </section>
@@ -117,7 +117,7 @@
               <li>The AI assistant answers from the live inventory and records the order after a summary.</li>
               <li>Every minute, orders are validated, stock is reserved and the order is confirmed or sent to review.</li>
               <li>Delivery is confirmed with one tap; complaints create a follow-up and an owner alert.</li>
-              <li>The owner gets reports in Telegram, a live dashboard, error alerts and approved posts via Buffer.</li>
+              <li>The owner gets reports in the chat, a live dashboard, error alerts and approved posts via Buffer.</li>
             </ul>
           </li>
           <li class="impact__proven">
@@ -148,7 +148,7 @@
         <div class="replay__intro">
           <p class="eyebrow">Interactive replay</p>
           <h2>See real conversations</h2>
-          <p>The messages are the bot's real replies from testing on Telegram, in Egyptian Arabic, with an English summary under each one. The test customer's name, phone and address are left out.</p>
+          <p>The messages are the bot's real replies from testing on a real chat channel, in Egyptian Arabic, with an English summary under each one. The test customer's name, phone and address are left out.</p>
           <div class="tabs" role="tablist" aria-label="Conversation">
             <button class="tab" role="tab" id="tab-order" aria-controls="phone" aria-selected="true" data-chat="order">Customer order</button>
             <button class="tab" role="tab" id="tab-sales" aria-controls="phone" aria-selected="false" data-chat="sales">Owner reports</button>
@@ -174,11 +174,11 @@
         <div class="narrow">
           <p class="eyebrow">How it works</p>
           <h2>One bot, one database, seven workflows</h2>
-          <p>Customers and the owner talk to the same Telegram bot; it checks who is writing and sends each one down their own path. Scheduled workflows do the back-office work on the same PostgreSQL database.</p>
+          <p>Customers and the owner talk to the same chat assistant; it checks who is writing and sends each one down their own path. Scheduled workflows do the back-office work on the same PostgreSQL database.</p>
         </div>
-        <div class="arch" role="img" aria-label="Architecture: customers and the owner use one Telegram bot. The n8n main bot routes the owner to an Owner Agent with reports and social publishing, and customers to a rate-limited Customer Agent with SQL tools. Both use PostgreSQL. A read-only owner dashboard reads PostgreSQL. Scheduled workflows process orders, send delivery buttons and inventory alerts. An error monitor watches every workflow, and Buffer publishes to Facebook and Instagram.">
+        <div class="arch" role="img" aria-label="Architecture: customers and the owner use one chat assistant. The n8n main bot routes the owner to an Owner Agent with reports and social publishing, and customers to a rate-limited Customer Agent with SQL tools. Both use PostgreSQL. A read-only owner dashboard reads PostgreSQL. Scheduled workflows process orders, send delivery buttons and inventory alerts. An error monitor watches every workflow, and Buffer publishes to Facebook and Instagram.">
           <div class="arch__row">
-            <div class="node node--tg"><strong>Telegram</strong><span>Customers &amp; owner</span></div>
+            <div class="node node--tg"><strong>Messaging channel</strong><span>Customers &amp; owner</span></div>
             <div class="arrow" aria-hidden="true"></div>
             <div class="node node--n8n"><strong>01 Main bot</strong><span>Owner ID check → Owner Agent + reports · Customer path → rate limit → Customer Agent with SQL tools</span></div>
             <div class="arrow" aria-hidden="true"></div>
@@ -194,7 +194,7 @@
               <div class="node node--small"><strong>04 Inventory Alerts</strong><span>Daily low-stock check</span></div>
             </div>
             <div class="arch__extra">
-              <div class="node node--err"><strong>05 Error Monitor</strong><span>Error workflow of every workflow → Telegram alert to the owner</span></div>
+              <div class="node node--err"><strong>05 Error Monitor</strong><span>Error workflow of every workflow → chat alert to the owner</span></div>
               <div class="node node--social"><strong>Buffer API</strong><span>Owner-approved posts → Facebook &amp; Instagram</span></div>
             </div>
           </div>
@@ -213,9 +213,9 @@
         <ol class="decisions">
           <li><h3>AI talks, SQL decides</h3><p>Prices, stock and totals are checked in SQL, and /sales and /stock are SQL plus a formatter, not AI. Numbers always match the database.</p></li>
           <li><h3>Customers only see their own data</h3><p>The customer agent gets availability (in stock / limited / out of stock), never counts. "My orders" and "resolve my follow-up" are bound to the sender's own ID, not to anything the model types.</p></li>
-          <li><h3>Owner-only commands</h3><p>The owner path runs only for the owner's Telegram ID. Customer /commands are blocked before the AI, and customers are rate-limited to 20 messages per 10 minutes.</p></li>
+          <li><h3>Owner-only commands</h3><p>The owner path runs only for the owner's chat account. Customer /commands are blocked before the AI, and customers are rate-limited to 20 messages per 10 minutes.</p></li>
           <li><h3>No over-selling</h3><p>Stock is reserved inside one SQL transaction with row locks. An order whose total doesn't match the price list goes to review instead of being confirmed.</p></li>
-          <li><h3>Built to keep working</h3><p>Each AI agent has a fallback model and retries. Notifications go through an outbox table, so a Telegram outage loses nothing and nothing is sent twice.</p></li>
+          <li><h3>Built to keep working</h3><p>Each AI agent has a fallback model and retries. Notifications go through an outbox table, so a messaging channel outage loses nothing and nothing is sent twice.</p></li>
           <li><h3>Safe publishing</h3><p>Posts need a preview and a one-time confirm code, and a safety switch turns real publishing off for demos.</p></li>
         </ol>
       </div>
@@ -244,7 +244,7 @@
           <li><strong>9 / 9</strong><span>End-to-end tests passed (20 Dec 2026)</span></li>
           <li><strong>Chat → delivered</strong><span>A real test customer ordered, the order was confirmed automatically, and delivery was confirmed with one tap</span></li>
           <li><strong>Exact reports</strong><span>/sales totals checked by hand against the database</span></li>
-          <li><strong>Real post</strong><span>Published to the store's Facebook page from Telegram through Buffer</span></li>
+          <li><strong>Real post</strong><span>Published to the store's Facebook page from the chat through Buffer</span></li>
         </ul>
         <div class="tests-wrap">
           <table class="tests">
@@ -255,8 +255,8 @@
               <tr><td>2</td><td>Owner reports</td><td>/help, /orders, /customers, /stock, /followups and /sales; sales totals checked by hand against the database</td><td>Pass</td></tr>
               <tr><td>3</td><td>Real customer, end to end</td><td>Product search → order → automatic confirmation → delivery button → Delivered, with owner alerts</td><td>Pass</td></tr>
               <tr><td>4</td><td>Security</td><td>A customer tries owner commands and asks for stock counts and links: blocked, no counts shown, only the real link</td><td>Pass (after fixes)</td></tr>
-              <tr><td>5</td><td>Error monitor</td><td>An intentional failure produced a Telegram alert to the owner</td><td>Pass</td></tr>
-              <tr><td>6</td><td>Social publishing</td><td>A real post published to the Facebook page from Telegram: /post → preview → /confirm via Buffer</td><td>Pass</td></tr>
+              <tr><td>5</td><td>Error monitor</td><td>An intentional failure produced a chat alert to the owner</td><td>Pass</td></tr>
+              <tr><td>6</td><td>Social publishing</td><td>A real post published to the Facebook page from the chat: /post → preview → /confirm via Buffer</td><td>Pass</td></tr>
               <tr><td>7</td><td>Dashboard access</td><td>Loads locally; a request coming through the internet tunnel is refused (403)</td><td>Pass</td></tr>
               <tr><td>8</td><td>Human handoff</td><td>A customer complaint creates a follow-up linked to the order and an instant owner alert with the reason</td><td>Pass</td></tr>
               <tr><td>9</td><td>Follow-up closed by the customer</td><td>Status changes Pending → Resolved for that customer only (another customer ID changes nothing), and the owner is notified</td><td>Pass</td></tr>

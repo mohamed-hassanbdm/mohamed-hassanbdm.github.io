@@ -3,7 +3,7 @@
   const CONFIRM = 'تأكيد الحجز';
   const CANCEL = 'إلغاء الطلب';
 
-  // Messages follow the bot's real replies from Telegram testing (demo names and numbers only).
+  // Messages follow the bot's real replies from chat testing (demo names and numbers only).
   const chats = {
     booking: {
       desc: 'A patient books a check-up. The bot checks who is working, collects the details, and books nothing until the patient presses Confirm.',
@@ -66,15 +66,15 @@
       ['10-doctor-cannot-edit.png', 'Doctors can see their bookings but cannot edit them'],
       ['11-services-prices.png', 'Services and prices, read live from the database']
     ]},
-    { title: 'Telegram', cls: 'gal--3', chat: true, items: [
-      ['12-telegram-greeting-ar.png', 'Greeting in Egyptian Arabic'],
-      ['13-telegram-greeting-en.png', 'Greeting in English'],
-      ['15-telegram-booking-flow.png', 'Booking chat: availability, details, summary'],
-      ['16-telegram-booking-confirm.png', 'Summary with Confirm / Cancel buttons, then confirmation'],
-      ['14-telegram-ortho-rule.png', 'Business rule: orthodontics only with the orthodontist'],
-      ['19-telegram-reschedule-buttons.png', 'Reschedule notice with OK / Not OK buttons'],
-      ['17-telegram-patient-reminder.png', 'Patient reminder 3 hours before'],
-      ['18-telegram-doctor-schedule.png', 'Doctor\'s daily schedule at 08:00']
+    { title: 'Chat', cls: 'gal--3', chat: true, items: [
+      ['12-chat-greeting-ar.png', 'Greeting in Egyptian Arabic'],
+      ['13-chat-greeting-en.png', 'Greeting in English'],
+      ['15-chat-booking-flow.png', 'Booking chat: availability, details, summary'],
+      ['16-chat-booking-confirm.png', 'Summary with Confirm / Cancel buttons, then confirmation'],
+      ['14-chat-ortho-rule.png', 'Business rule: orthodontics only with the orthodontist'],
+      ['19-chat-reschedule-buttons.png', 'Reschedule notice with OK / Not OK buttons'],
+      ['17-chat-patient-reminder.png', 'Patient reminder 3 hours before'],
+      ['18-chat-doctor-schedule.png', 'Doctor\'s daily schedule at 08:00']
     ]},
     { title: 'n8n workflows', cls: '', items: [
       ['20-n8n-main-bot.png', 'Main bot: AI Agent with booking tools and a button handler'],
