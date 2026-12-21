@@ -184,7 +184,7 @@
             <div class="arrow" aria-hidden="true"></div>
             <div class="node node--db"><strong>PostgreSQL</strong><span>Products, customers, orders, follow-ups, posts, notification outbox</span></div>
             <div class="arrow arrow--back" aria-hidden="true"></div>
-            <div class="node node--dash"><strong>06 Owner dashboard</strong><span>Read-only, local only</span></div>
+            <div class="node node--dash"><strong>06 Owner dashboard</strong><span>n8n workflow serving a read-only web page, local only</span></div>
           </div>
           <div class="arch__sched">
             <p class="arch__label">Scheduled n8n workflows</p>
@@ -246,6 +246,23 @@
           <li><strong>Exact reports</strong><span>/sales totals checked by hand against the database</span></li>
           <li><strong>Real post</strong><span>Published to the store's Facebook page from Telegram through Buffer</span></li>
         </ul>
+        <div class="tests-wrap">
+          <table class="tests">
+            <caption>Test evidence: the 9 end-to-end tests</caption>
+            <thead><tr><th scope="col">#</th><th scope="col">Test</th><th scope="col">What was checked</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Order processing</td><td>A pending order is confirmed automatically, stock is reserved and the owner is notified</td><td>Pass</td></tr>
+              <tr><td>2</td><td>Owner reports</td><td>/help, /orders, /customers, /stock, /followups and /sales; sales totals checked by hand against the database</td><td>Pass</td></tr>
+              <tr><td>3</td><td>Real customer, end to end</td><td>Product search → order → automatic confirmation → delivery button → Delivered, with owner alerts</td><td>Pass</td></tr>
+              <tr><td>4</td><td>Security</td><td>A customer tries owner commands and asks for stock counts and links: blocked, no counts shown, only the real link</td><td>Pass (after fixes)</td></tr>
+              <tr><td>5</td><td>Error monitor</td><td>An intentional failure produced a Telegram alert to the owner</td><td>Pass</td></tr>
+              <tr><td>6</td><td>Social publishing</td><td>A real post published to the Facebook page from Telegram: /post → preview → /confirm via Buffer</td><td>Pass</td></tr>
+              <tr><td>7</td><td>Dashboard access</td><td>Loads locally; a request coming through the internet tunnel is refused (403)</td><td>Pass</td></tr>
+              <tr><td>8</td><td>Human handoff</td><td>A customer complaint creates a follow-up linked to the order and an instant owner alert with the reason</td><td>Pass</td></tr>
+              <tr><td>9</td><td>Follow-up closed by the customer</td><td>Status changes Pending → Resolved for that customer only (another customer ID changes nothing), and the owner is notified</td><td>Pass</td></tr>
+            </tbody>
+          </table>
+        </div>
         <p class="note narrow">Testing also found real bugs (overstated sales, a stock-count leak, an invented link, missing customer details, no fallback for AI outages). Each one was fixed in code or SQL, not by prompt alone.</p>
       </div>
     </section>

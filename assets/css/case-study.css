@@ -141,3 +141,23 @@
 .impact__proven h3 span { background: var(--navy); color: #fff; }
 .impact__expected { border-style: dashed !important; }
 .impact__expected h3 span { background: #fff4de; color: #8a5a00; }
+
+/* Test evidence table */
+.tests-wrap { margin-top: 28px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.tests { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.tests caption { text-align: left; font-weight: 700; padding: 14px 16px 6px; color: var(--ink); }
+.tests th, .tests td { text-align: left; padding: 9px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+.tests th { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.tests td { color: var(--ink-2); }
+.tests td:first-child { color: var(--muted); font-weight: 700; }
+.tests td:nth-child(2) { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.tests td:last-child { color: var(--teal); font-weight: 700; white-space: nowrap; }
+@media (max-width: 639px) {
+  .tests, .tests tbody, .tests caption { display: block; }
+  .tests thead { display: none; }
+  .tests tr { display: grid; grid-template-columns: 1.4em 1fr auto; gap: 2px 10px; padding: 12px 16px; border-top: 1px solid var(--line); }
+  .tests td { display: block; padding: 0; border: 0; }
+  .tests td:nth-child(2) { white-space: normal; }
+  .tests td:nth-child(3) { grid-column: 2 / 4; grid-row: 2; font-size: .9rem; }
+  .tests td:last-child { grid-column: 3; grid-row: 1; }
+}
