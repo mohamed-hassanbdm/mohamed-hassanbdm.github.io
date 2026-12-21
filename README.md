@@ -9,7 +9,7 @@ A plain static website (HTML, CSS and a little JavaScript). No frameworks, no bu
 index.html                  Home: hero, work, services, how I work, about, contact
 assets/css/base.css         Shared styles (colors, fonts, nav, buttons, footer)
 assets/css/home.css         Home page styles
-assets/js/site.js           Shared script (footer year)
+assets/js/site.js           Shared script (footer year, discovery call link)
 assets/css/case-study.css   Shared case-study styles (chat replay, diagram, gallery)
 assets/js/case-study.js     Shared case-study script (chat replay + gallery lightbox)
 assets/favicon.svg          "MH" icon
@@ -45,3 +45,4 @@ If the username or repository name ever changes, update those tags in both `inde
 
 - All data in the screenshots and chat replays is demo data.
 - Contact is LinkedIn only: https://www.linkedin.com/in/mohamed-hassanbdm/
+- "Book a free discovery call" buttons (home + end of each case study) open LinkedIn for now. To use a booking page instead, set `DISCOVERY_CALL_URL` at the top of `assets/js/site.js`; all buttons switch and the "Opens LinkedIn" note hides.

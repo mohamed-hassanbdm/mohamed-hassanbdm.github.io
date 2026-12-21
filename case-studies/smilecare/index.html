@@ -30,9 +30,10 @@
       <nav class="topnav" aria-label="Main">
         <a href="../../index.html#work">← All work</a>
         <a class="nav-hide-sm" href="#solution">Solution</a>
+        <a class="nav-hide-sm" href="#impact">Impact</a>
         <a class="nav-hide-sm" href="#replay">Live demo</a>
         <a class="nav-hide-sm" href="#how">How it works</a>
-        <a href="../../index.html#contact">Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -90,8 +91,56 @@
       </div>
     </section>
 
+    <!-- 3b. Business impact -->
+    <section class="section" id="impact">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">Business impact</p>
+          <h2>What changes for the clinic</h2>
+        </div>
+        <ul class="impact">
+          <li class="impact__before">
+            <h3>Before automation <span>Manual</span></h3>
+            <ul>
+              <li>Reception answers every call and WhatsApp message and writes bookings by hand.</li>
+              <li>Messages sent after hours wait until the next morning, or are missed.</li>
+              <li>Reminders depend on someone finding time to call each patient.</li>
+              <li>Moving an appointment means calls back and forth; doctors ask reception for their day.</li>
+            </ul>
+          </li>
+          <li class="impact__after">
+            <h3>After automation <span>Automated</span></h3>
+            <ul>
+              <li>Patients book, cancel and reschedule on Telegram 24/7, confirmed with a button.</li>
+              <li>The database enforces clinic hours, gaps and doctor rules; reception sees everything on the dashboard.</li>
+              <li>Doctors get their schedule at 08:00; patients get a reminder 3 hours before.</li>
+              <li>A moved appointment reaches the patient within a minute, with OK / Not OK buttons.</li>
+            </ul>
+          </li>
+          <li class="impact__proven">
+            <h3>Proven in testing <span>Demo</span></h3>
+            <ul>
+              <li>Booking tested end to end on real Telegram.</li>
+              <li>Doctor schedule and patient reminders delivered automatically (verified 21 Dec 2026).</li>
+              <li>21 / 21 dashboard API tests passing.</li>
+              <li>Runs in about 380 MB of RAM (4 containers) on a laptop.</li>
+            </ul>
+          </li>
+          <li class="impact__expected">
+            <h3>Value for a real clinic <span>Expected</span></h3>
+            <ul>
+              <li>Less reception time spent on routine booking questions and reminder calls.</li>
+              <li>After-hours requests can become bookings instead of waiting.</li>
+              <li>Automatic reminders are expected to reduce no-shows.</li>
+              <li>Doctors start each day with a clear schedule.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- 4. Chat replay -->
-    <section class="section" id="replay">
+    <section class="section section--tint" id="replay">
       <div class="wrap replay">
         <div class="replay__intro">
           <p class="eyebrow">Interactive replay</p>
@@ -116,7 +165,7 @@
     </section>
 
     <!-- 5. How it works -->
-    <section class="section section--tint" id="how">
+    <section class="section" id="how">
       <div class="wrap">
         <div class="narrow">
           <p class="eyebrow">How it works</p>
@@ -147,7 +196,7 @@
     </section>
 
     <!-- 6. Decisions -->
-    <section class="section" id="decisions">
+    <section class="section section--tint" id="decisions">
       <div class="wrap">
         <div class="narrow">
           <p class="eyebrow">Key decisions</p>
@@ -163,7 +212,7 @@
     </section>
 
     <!-- 7. Gallery -->
-    <section class="section section--tint" id="gallery">
+    <section class="section" id="gallery">
       <div class="wrap">
         <div class="narrow">
           <p class="eyebrow">Screenshots</p>
@@ -175,7 +224,7 @@
     </section>
 
     <!-- 8. Results -->
-    <section class="section" id="results">
+    <section class="section section--tint" id="results">
       <div class="wrap">
         <div class="narrow">
           <p class="eyebrow">Results (demo)</p>
@@ -191,7 +240,7 @@
     </section>
 
     <!-- 9. Next -->
-    <section class="section section--tint" id="next">
+    <section class="section" id="next">
       <div class="wrap narrow">
         <p class="eyebrow">Next for a real clinic</p>
         <h2>From demo to production</h2>
@@ -203,9 +252,20 @@
         </ul>
       </div>
     </section>
+
+    <!-- 10. Discovery call CTA -->
+    <section class="section contact" id="contact">
+      <div class="wrap narrow contact__inner">
+        <p class="eyebrow">Next step</p>
+        <h2>Book a free automation discovery call</h2>
+        <p class="lead">A short call to map which of your processes can be automated and whether it is worth it.</p>
+        <a class="btn btn--primary" data-cta="discovery" href="https://www.linkedin.com/in/mohamed-hassanbdm/" target="_blank" rel="noopener noreferrer">Book a free discovery call</a>
+        <small class="cta-note" data-cta-note>Opens LinkedIn: send me a message and we&#39;ll pick a time.</small>
+      </div>
+    </section>
   </main>
 
-  <!-- 10. Footer -->
+  <!-- 11. Footer -->
   <footer class="footer">
     <div class="wrap footer__inner">
       <div>

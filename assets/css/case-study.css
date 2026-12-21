@@ -127,3 +127,17 @@
 @media (min-width: 900px) { .arch__extra { grid-template-columns: repeat(2, 1fr); } .sched--4 { grid-template-columns: repeat(4, 1fr); } }
 .node--err { background: #fdecec; border-color: #f3c1c1; }
 .node--social { background: #eef0fd; border-color: #c9cff3; }
+
+/* Business impact */
+.impact { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px; }
+@media (min-width: 820px) { .impact { grid-template-columns: repeat(2, 1fr); } }
+.impact > li { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: #fff; }
+.impact h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.impact h3 span { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; background: #eef2f4; color: var(--muted); }
+.impact ul { margin: 0; padding-left: 1.15em; color: var(--ink-2); font-size: .96rem; display: grid; gap: 6px; }
+.impact__before { background: #f7f9fa !important; }
+.impact__after { border-color: #bfe5e2 !important; background: var(--teal-soft) !important; }
+.impact__after h3 span { background: var(--teal); color: #fff; }
+.impact__proven h3 span { background: var(--navy); color: #fff; }
+.impact__expected { border-style: dashed !important; }
+.impact__expected h3 span { background: #fff4de; color: #8a5a00; }
