@@ -15,6 +15,7 @@ assets/js/case-study.js     Shared case-study script (chat replay + gallery ligh
 assets/favicon.svg          "MH" icon
 case-studies/smilecare/     SmileCare case study (index.html, script.js = page data, images/)
 case-studies/techworld/     Tech World case study (index.html, script.js = page data, images/)
+case-studies/sales-follow-up/  Sales follow-up case study (one page with its own style, geist.woff2, images/)
 preview/                    Screenshots of the site, not used by the pages
 branding/                   GitHub avatar images, not used by the pages
 ```
