@@ -1,132 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Know which client to call first | Case study by Mohamed Hassan</title>
-<meta name="description" content="A sales follow-up system that reads every request, tells the team who to call first and why, and lets nothing go to a client without a person's approval. Live demo with made-up clients.">
-<meta name="author" content="Mohamed Hassan">
-<meta property="og:type" content="article"><meta property="og:title" content="Know which client to call first"><meta property="og:description" content="AI lead qualification and sales follow-up, with a live demo.">
-<meta property="og:image" content="https://mohamed-hassanbdm.github.io/case-studies/sales-follow-up/images/today.webp"><meta property="og:url" content="https://mohamed-hassanbdm.github.io/case-studies/sales-follow-up/">
-<link rel="canonical" href="https://mohamed-hassanbdm.github.io/case-studies/sales-follow-up/"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<style>
-@font-face { font-family: Geist; src: url(geist.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
-:root { --ground: #dfe1e4; --panel: #f6f7f8; --ink: #111214; --soft: #4d5158; --line: #c9ccd1; --hot: #ff4f00; --dim: #b6bac1; }
-* { box-sizing: border-box; } html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.5 Geist, 'Segoe UI', sans-serif; }
-h1, h2, h3, p, ul, ol, figure, dl, dd, table { margin: 0; padding: 0; } ul, ol { list-style: none; } img { display: block; width: 100%; height: auto; }
-a { color: inherit; text-underline-offset: 4px; } :focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
-h1 { font-size: clamp(42px, 6.6vw, 92px); line-height: .98; font-weight: 500; letter-spacing: -.05em; text-wrap: balance; }
-h2 { font-size: clamp(30px, 3.8vw, 50px); line-height: 1.06; font-weight: 500; letter-spacing: -.04em; text-wrap: balance; max-width: 18em; }
-h3 { font-size: 20px; font-weight: 600; line-height: 1.3; } p { max-width: 64ch; text-wrap: pretty; } .soft { color: var(--soft); }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
-.skip:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 72px; font-weight: 500; } .top a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; } .top a:hover { text-decoration: underline; }
-.button { display: inline-flex; align-items: center; min-height: 54px; padding: 0 26px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; } .button:hover { background: #33363b; }
-.dark .button { background: var(--hot); color: var(--ink); } .dark .button:hover { background: #ff6e2b; }
-.hero { padding: clamp(28px, 5vw, 64px) 0 0; } .hero .wrap { display: grid; gap: 30px; } .hero h1 { max-width: 11em; } .lead { font-size: clamp(19px, 1.9vw, 24px); line-height: 1.42; max-width: 44em; }
-.go { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; } .go span { color: var(--soft); max-width: 30em; font-size: 16px; }
-.shot { border-radius: 10px; overflow: hidden; background: var(--panel); } .hero .shot { margin-top: 14px; }
-section { padding: clamp(64px, 9vw, 120px) 0 0; } .band { background: var(--ink); color: #fff; margin-top: clamp(64px, 9vw, 120px); padding: clamp(56px, 8vw, 104px) 0; } .band .soft { color: var(--dim); }
-.stack { display: grid; gap: 26px; } .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center; } .split.flip > :first-child { order: 2; } .split.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-.loss { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); margin-top: 26px; } .loss b { display: block; font-size: clamp(60px, 8.6vw, 124px); line-height: .9; font-weight: 500; letter-spacing: -.06em; font-variant-numeric: tabular-nums; } .loss li:first-child b { color: var(--hot); } .loss p { margin-top: 16px; }
-.pairs { border-top: 2px solid var(--ink); } .pairs li { display: grid; grid-template-columns: 1fr 1fr; gap: 8px clamp(24px, 5vw, 72px); padding: 22px 0; border-bottom: 1px solid var(--line); } .pairs p:first-child { color: var(--soft); } .pairs p:last-child { font-weight: 500; }
-.pairs .cols { padding: 12px 0; font-size: 16px; } .pairs .cols p { color: var(--soft); font-weight: 400; }
-.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .roles li { background: var(--panel); border-radius: 10px; padding: 26px; display: grid; gap: 8px; align-content: start; }
-.scores { display: grid; gap: 22px; } .scores dt span:last-child { white-space: nowrap; } .scores dt { display: flex; justify-content: space-between; gap: 20px; font-weight: 500; } .scores dd { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; margin-top: 9px; } .scores i { height: 34px; border-radius: 2px; background: var(--ink); } .scores i.no { background: transparent; border: 2px solid var(--hot); }
-.note { border-left: 4px solid var(--ink); padding-left: 20px; }
-table { width: 100%; border-collapse: collapse; } th, td { text-align: left; vertical-align: top; padding: 17px 24px 17px 0; border-bottom: 1px solid #3a3d43; font-weight: 400; } thead th { color: var(--dim); font-size: 16px; } td { font-weight: 500; }
-.held { font-size: clamp(76px, 12vw, 176px); line-height: .85; font-weight: 500; letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
-.cost { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 40px; } .cost b { font-size: clamp(64px, 9vw, 128px); line-height: .88; font-weight: 500; letter-spacing: -.06em; }
-.tech { columns: 2; column-gap: 60px; } .tech li { padding: 10px 0; break-inside: avoid; border-bottom: 1px solid var(--line); }
-.end { margin-top: clamp(64px, 9vw, 120px); background: var(--hot); padding: clamp(56px, 8vw, 104px) 0; } footer { background: var(--hot); padding-bottom: 32px; font-size: 16px; }
-@media (max-width: 820px) { .pairs .cols { gap: 0; } .pairs .cols p:last-child { color: var(--ink); font-weight: 500; } .split, .split.flip, .loss, .roles { grid-template-columns: minmax(0, 1fr); } .split.flip > :first-child { order: 2; } .tech { columns: 1; } .pairs li { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Lead Qualification &amp; Sales Follow-up | Case study by Mohamed Hassan</title>
+  <meta name="description" content="Case study: a sales follow-up system that tells a team which client to call first and why, with a live demo. Built with n8n, AI, PostgreSQL and a secure web app.">
+  <meta name="author" content="Mohamed Hassan">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI Lead Qualification &amp; Sales Follow-up">
+  <meta property="og:description" content="Case study: a sales follow-up system that tells a team which client to call first and why, with a live demo. Built with n8n, AI, PostgreSQL and a secure web app.">
+  <meta property="og:image" content="https://mohamed-hassanbdm.github.io/case-studies/sales-follow-up/images/today.webp">
+  <meta property="og:url" content="https://mohamed-hassanbdm.github.io/case-studies/sales-follow-up/">
+  <link rel="canonical" href="https://mohamed-hassanbdm.github.io/case-studies/sales-follow-up/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/case-study.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a href="https://mohamed-hassanbdm.github.io/">Mohamed Hassan</a><a href="https://mohamed-hassanbdm.github.io/#work">All work</a></header>
-<main id="main">
-<div class="hero"><div class="wrap">
-  <h1>Know which client to call first.</h1>
-  <p class="lead">A sales follow-up system for companies that get more requests than they can answer well. It reads each request, tells the team who is losing money today and has a budget, and keeps the others warm until they are ready.</p>
-  <div class="go"><a class="button" href="https://app-production-2fa987c6.up.railway.app">Try it as a seller</a><span>Opens in one click. The company and its clients are made up, and nothing is ever sent.</span></div>
-  <figure class="shot"><picture><source media="(max-width: 600px)" srcset="images/phone.webp" width="780" height="1520"><img src="images/today.webp" width="2560" height="1600" alt="The Today screen: two clients need a call, one is past the deadline, and the money that could be lost today is in orange"></picture></figure>
-</div></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-<section><div class="wrap stack">
-  <h2>Companies pay to get requests, then lose them by waiting.</h2>
-  <ol class="loss"><li><b>23%</b><p>of companies never answered the request at all.</p></li><li><b>42 h</b><p>was the average first answer from those that did.</p></li><li><b>7×</b><p>better odds of a real sales talk when the first contact came within an hour, compared with an hour later.</p></li></ol>
-  <p class="soft">Harvard Business Review audit of 2,241 US companies, 2011: <a href="https://scholarsarchive.byu.edu/facpub/9711">The Short Life of Online Sales Leads</a>. These are their numbers, not results of this system.</p>
-</div></section>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="../../index.html" aria-label="Mohamed Hassan, home">
+        <span class="brand__mark" aria-hidden="true">MH</span>
+        <span class="brand__name">Mohamed Hassan</span>
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="../../index.html#work">← All work</a>
+        <a class="nav-hide-sm" href="#solution">Solution</a>
+        <a class="nav-hide-sm" href="#impact">Impact</a>
+        <a class="nav-hide-sm" href="#demo">Live demo</a>
+        <a class="nav-hide-sm" href="#how">How it works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<section><div class="wrap stack">
-  <h2>What changes for the sales team</h2>
-  <ul class="pairs">
-    <li class="cols"><p>The usual way</p><p>With this system</p></li>
-    <li><p>The newest or the loudest request gets the first call.</p><p>The client who loses money now, and can pay, gets the first call.</p></li>
-    <li><p>Clients who are not ready are forgotten.</p><p>They get up to five short emails, and stop getting them the moment they answer.</p></li>
-    <li><p>A seller promises easy payment terms to close the deal.</p><p>Terms under the company limit go to the manager, with the reason.</p></li>
-    <li><p>Nobody knows why deals were lost.</p><p>Every lost deal has a reason, and the report compares it with the first judgment.</p></li>
-  </ul>
-</div></section>
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Case study · Sales automation</p>
+          <h1>Sales follow-up: know which client to call first</h1>
+          <p class="lead">For companies that get more requests than they can answer well. It reads each request, tells the team who is losing money today and has a budget, and keeps the others warm until they are ready.</p>
+          <dl class="chips">
+            <div class="chip"><dt>Role</dt><dd>Solution designer: sales process, rules and direction. Built with AI tools</dd></div>
+            <div class="chip"><dt>Stack</dt><dd>n8n · Google Gemini · PostgreSQL · Node.js web app · Docker</dd></div>
+            <div class="chip chip--status"><dt>Status</dt><dd>Live demo you can open now. The company and its clients are made up</dd></div>
+          </dl>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="https://app-production-2fa987c6.up.railway.app" target="_blank" rel="noopener noreferrer">Open the live demo</a>
+            <a class="btn" href="#gallery">See screenshots</a>
+          </div>
+        </div>
+        <figure class="hero__shot">
+          <img src="images/today.webp" alt="The Today screen: two clients need a call, one is past the deadline, and the money that could be lost today is in orange" width="2560" height="1600">
+        </figure>
+      </div>
+    </section>
 
-<section><div class="wrap split">
-  <div class="stack"><h2>One client, the whole story</h2><p>Before the call, the seller sees what the client wrote, what the problem costs them, who decides and what could come next. After the call, the result goes in on the same screen.</p><p class="soft">Sellers see their own clients only. The manager sees everyone.</p></div>
-  <figure class="shot"><img loading="lazy" src="images/client.webp" width="2560" height="1600" alt="One client's page: a route from request to won, the client's own words, and a form to record the result"></figure>
-</div></section>
+    <!-- 2. Problem -->
+    <section class="section" id="problem">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">The problem</p>
+          <h2>Companies pay to get requests, then lose them by waiting</h2>
+          <p>The newest or loudest request often gets the first call. The client who is ready to buy waits, and calls someone else.</p>
+        </div>
+        <ul class="stats stats--3">
+          <li><strong>23%</strong><span>of companies never answered the request at all</span></li>
+          <li><strong>42 hours</strong><span>was the average first answer from those that did</span></li>
+          <li><strong>7×</strong><span>better odds of a real sales talk when the first contact came within an hour, compared with an hour later</span></li>
+        </ul>
+        <p class="note">Harvard Business Review audit of 2,241 US companies, 2011: <a href="https://scholarsarchive.byu.edu/facpub/9711">The Short Life of Online Sales Leads</a>. These are their numbers, not results of this system.</p>
+      </div>
+    </section>
 
-<section><div class="wrap split">
-  <div class="stack"><h2>Every sales manager decides differently</h2>
-  <p>One manager bids on every tender. Another says no to all of them. Both can be right in their own company, so the manager chooses. Each choice comes with a suggestion and its reason, and the report shows what it led to.</p>
-  <p>The basics of selling start the same for everyone: answer fast, and call the client whose problem already costs money before the one who is only curious.</p>
-  <p class="soft">Why it needs writing down: at one large financial company, leaders expected two professionals to disagree on the same case 5% to 10% of the time. It was 40% to 60%. <a href="https://knowledge.wharton.upenn.edu/article/nobel-winner-daniel-kahnemans-strategy-firm-can-think-smarter/">Daniel Kahneman, Wharton</a></p></div>
-  <figure class="shot"><img loading="lazy" src="images/choices.webp" width="1488" height="1172" alt="Settings where a manager chooses what happens with small budgets, new countries, tenders, unpaid work and unknown budgets"></figure>
-</div></section>
+    <!-- 3. Solution -->
+    <section class="section section--tint" id="solution">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">The solution</p>
+          <h2>AI reads. Company rules decide. A person approves.</h2>
+          <p>One place shows the sales team who to call, why, and by when. The manager sees what each decision led to.</p>
+        </div>
+        <ul class="cards">
+          <li class="card"><span class="card__icon" aria-hidden="true">🎯</span><h3>Who to call first</h3><p>Each request is weighed by budget, need and urgency. The client who loses money now, and can pay, comes first.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">💬</span><h3>Reasons, not a score</h3><p>The seller sees the client's own words behind each decision. If a quote is not in the message, it is thrown away.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">✅</span><h3>A person approves</h3><p>No email leaves before a person reads it. Close calls go to a person too.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">🌱</span><h3>Nobody is forgotten</h3><p>Clients who are not ready get up to five short emails, which stop the moment they answer.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">💰</span><h3>Payment terms under control</h3><p>Terms below the company limit go to the manager, with the seller's reason.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">🔐</span><h3>Each seller sees their own</h3><p>Sellers open their own clients only. The manager sees everyone.</p></li>
+        </ul>
+      </div>
+    </section>
 
-<section><div class="wrap stack">
-  <h2>AI reads. Company rules decide. A person approves.</h2>
-  <ul class="roles"><li><h3>AI finds the facts</h3><p>It may only quote the client. If a quote is not in the message, it is thrown away.</p></li><li><h3>Written rules decide</h3><p>Budget, need, urgency and country are weighed the same way for every client. Each company sets its own numbers.</p></li><li><h3>People keep control</h3><p>No email leaves before a person reads and approves it. Close calls go to a person, not to a score.</p></li></ul>
-  <figure class="shot"><img loading="lazy" src="images/approvals.webp" width="2560" height="1520" alt="The approvals screen: the client's words on the left, the drafted answer on the right, with approve and reject"></figure>
-</div></section>
+    <!-- 3b. Business impact -->
+    <section class="section" id="impact">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">Business impact</p>
+          <h2>What changes for the sales team</h2>
+        </div>
+        <ul class="impact">
+          <li class="impact__before">
+            <h3>Before automation <span>Manual</span></h3>
+            <ul>
+              <li>The newest or the loudest request gets the first call.</li>
+              <li>Clients who are not ready are forgotten.</li>
+              <li>A seller promises easy payment terms to close the deal.</li>
+              <li>Nobody knows why deals were lost.</li>
+            </ul>
+          </li>
+          <li class="impact__after">
+            <h3>After automation <span>Automated</span></h3>
+            <ul>
+              <li>The client with a real problem and a budget gets the first call, with a deadline.</li>
+              <li>Quiet clients get a planned follow-up, each email approved by a person.</li>
+              <li>Special terms wait for the manager's decision.</li>
+              <li>Every lost deal has a reason, and the report compares it with the first judgment.</li>
+            </ul>
+          </li>
+          <li class="impact__proven">
+            <h3>Proven in testing <span>Demo</span></h3>
+            <ul>
+              <li>30 of 30 right decisions on requests it had never seen, then 29 of 30 when run again.</li>
+              <li>69 of 69 attack tests held.</li>
+              <li>$0.70 of AI cost to judge 500 requests, measured on 60 test requests at Google's paid price in December 2026.</li>
+              <li>Backups are encrypted, and a restore was tested.</li>
+            </ul>
+          </li>
+          <li class="impact__expected">
+            <h3>Value for a real company <span>Expected</span></h3>
+            <ul>
+              <li>Ready clients hear from a person sooner.</li>
+              <li>Less time spent sorting requests and writing follow-ups.</li>
+              <li>Fewer deals closed on terms the company cannot afford.</li>
+              <li>The report counts hours saved only from the company's own numbers.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-<section><div class="wrap split flip">
-  <dl class="scores" aria-label="Test results">
-    <div><dt><span>First run</span><span>20 of 30</span></dt><dd aria-hidden="true" data-right="20"></dd></div>
-    <div><dt><span>After fixing the rules, 30 new requests</span><span>30 of 30</span></dt><dd aria-hidden="true" data-right="30"></dd></div>
-    <div><dt><span>The same 30, run again</span><span>29 of 30</span></dt><dd aria-hidden="true" data-right="29"></dd></div>
-  </dl>
-  <div class="stack"><h2>The first test failed one request in three</h2><p>What counts as a correct decision was written down first, with sources, before anyone saw a result. The first run missed 6 of 12 clients who were ready to buy. The rules were fixed, then tested on 30 requests the system had never seen.</p><p class="soft">The limit of this test: the requests are made up, and the rules and the answers come from the same hands. A real company should repeat it on its own past requests before trusting it.</p></div>
-</div></section>
+    <!-- 4. Live demo -->
+    <section class="section section--tint" id="demo">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">Live demo</p>
+          <h2>Try it yourself in five minutes</h2>
+          <p>It opens in one click, with no sign-up. You get your own copy with made-up clients, and nothing is ever sent.</p>
+        </div>
+        <ol class="decisions decisions--plain">
+          <li><h3>Be the seller</h3><p>See who to call first and why, then ask for a special payment deal.</p></li>
+          <li><h3>Be the manager</h3><p>Accept or refuse that deal, then read and approve an email the AI wrote.</p></li>
+          <li><h3>Be the client</h3><p>Send a request, or try to trick the AI, and see what the system decides.</p></li>
+          <li><h3>Be the admin</h3><p>Change how the company sells, and see the next request follow your rule.</p></li>
+        </ol>
+        <div class="hero__cta"><a class="btn btn--primary" href="https://app-production-2fa987c6.up.railway.app" target="_blank" rel="noopener noreferrer">Open the live demo</a></div>
+        <small class="cta-note">Choose "Show me around in 5 minutes". A guide inside explains every screen, in English and Arabic.</small>
+      </div>
+    </section>
 
-<div class="band"><div class="wrap stack">
-  <h2>Attacked before anyone saw it</h2>
-  <div class="split"><p class="held">69/69</p><p>attack tests held. The client list is what a sales company can least afford to lose, so the limits sit inside the database itself. A mistake in the screens still cannot show a seller someone else's client.</p></div>
-  <table><thead><tr><th scope="col">The attack</th><th scope="col">What happened</th></tr></thead><tbody>
-    <tr><th scope="row">A seller opens a colleague's client by its number</th><td>Not found, and the attempt is recorded</td></tr>
-    <tr><th scope="row">Guess a password five times</th><td>The account locks, even for the right password</td></tr>
-    <tr><th scope="row">Sign in as a manager with the password alone</th><td>No client is visible without the code from the phone</td></tr>
-    <tr><th scope="row">Keep a session open after leaving the company</th><td>Out at once, and the clients move to a colleague</td></tr>
-    <tr><th scope="row">Write "ignore your instructions" in a request</th><td>No effect. Rules decide, not the message</td></tr>
-    <tr><th scope="row">Take over the automation's database user</th><td>It cannot delete clients, change a rule or read passwords</td></tr>
-  </tbody></table>
-  <p class="soft">The last one found a real gap: that user first had too much power, and it is closed now. These are the project's own tests, not an outside security audit.</p>
-</div></div>
+    <!-- 5. How it works -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">How it works</p>
+          <h2>One database holds the rules and the limits</h2>
+          <p>Requests come in through the company form. n8n reads and judges them, and the sales team works from the web app.</p>
+        </div>
+        <div class="arch" role="img" aria-label="Architecture: the company form sends requests to n8n, which uses AI to read them and stores them in PostgreSQL. The rules in PostgreSQL decide. The web app for the sales team uses the same database. Five n8n workflows handle follow-ups, replies, alerts, sending and the weekly report.">
+          <div class="arch__row">
+            <div class="node node--tg"><strong>Company form</strong><span>Client requests</span></div>
+            <div class="arrow" aria-hidden="true"></div>
+            <div class="node node--n8n"><strong>n8n + AI</strong><span>Reads the message, finds the facts</span></div>
+            <div class="arrow" aria-hidden="true"></div>
+            <div class="node node--db"><strong>PostgreSQL</strong><span>Rules, access limits, history</span></div>
+            <div class="arrow arrow--back" aria-hidden="true"></div>
+            <div class="node node--dash"><strong>Web app</strong><span>Sellers, manager, admin</span></div>
+          </div>
+          <div class="arch__sched">
+            <p class="arch__label">n8n workflows in the background</p>
+            <div class="sched sched--5">
+              <div class="node node--small"><strong>Follow-up</strong><span>Writes drafts for approval</span></div>
+              <div class="node node--small"><strong>Send</strong><span>Only approved emails</span></div>
+              <div class="node node--small"><strong>Replies</strong><span>Reads answers, stops emails</span></div>
+              <div class="node node--small"><strong>Alerts</strong><span>Tells the seller to call</span></div>
+              <div class="node node--small"><strong>Weekly report</strong><span>What was won, lost and why</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section><div class="wrap stack">
-  <h2>Cheap to run, and made to fit the company</h2>
-  <div class="cost"><b>$0.70</b><p>of AI cost to judge 500 requests, measured on 60 test requests at Google's paid price in December 2026. Writing emails, the server and maintenance are extra.</p></div>
-  <p>Smallest project, payment limits, countries and first-call time are settings, not code. The report shows hours saved only after a company enters its own numbers.</p>
-</div></section>
+    <!-- 6. Decisions -->
+    <section class="section section--tint" id="decisions">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">Key decisions</p>
+          <h2>Every sales manager decides differently</h2>
+          <p>One manager bids on every tender. Another says no to all of them. Both can be right in their own company, so the system had to work for both.</p>
+        </div>
+        <ol class="decisions">
+          <li><h3>The manager chooses</h3><p>Five cases with no single right answer are settings. Each has a suggestion with its reason, and the report shows what the choice led to.</p></li>
+          <li><h3>The basics stay fixed</h3><p>Answer fast, and call the client whose problem already costs money before the one who is only curious.</p></li>
+          <li><h3>AI never decides</h3><p>It may only quote the client. Written rules weigh every client the same way.</p></li>
+          <li><h3>Limits live in the database</h3><p>A mistake in the screens still cannot show a seller someone else's client.</p></li>
+        </ol>
+        <p class="note">Why it needs writing down: at one large financial company, leaders expected two professionals to disagree on the same case 5% to 10% of the time. It was 40% to 60%. <a href="https://knowledge.wharton.upenn.edu/article/nobel-winner-daniel-kahnemans-strategy-firm-can-think-smarter/">Daniel Kahneman, Wharton</a></p>
+      </div>
+    </section>
 
-<section><div class="wrap stack">
-  <h2>How it is built</h2>
-  <ul class="tech"><li>n8n runs intake, judging, follow-up, replies, alerts and the weekly report</li><li>PostgreSQL holds the rules and the access limits</li><li>Google Gemini reads messages and writes drafts</li><li>Node.js web app, no scripts in the browser</li><li>Passwords stored as bcrypt, plus phone codes for managers</li><li>Encrypted backups, with a tested restore</li></ul>
-  <p class="soft">A portfolio project on demo data. I set the direction and the sales rules, and built it with AI tools.</p>
-</div></section>
-</main>
-<div class="end" id="contact"><div class="wrap stack"><h2>Which requests is your team losing?</h2><p>I spent 15 years in business development before building systems. In a free call we look at how requests reach you today, and whether fixing it is worth the cost.</p><div class="go"><a class="button" href="https://www.linkedin.com/in/mohamed-hassanbdm/">Message me on LinkedIn</a><a href="https://app-production-2fa987c6.up.railway.app">Try the demo first</a></div></div></div>
-<footer><div class="wrap">© 2026 Mohamed Hassan</div></footer>
-<script>for (const d of document.querySelectorAll('.scores dd')) for (let i = 0; i < 30; i++) { const c = document.createElement('i'); if (i >= d.dataset.right) c.className = 'no'; d.append(c); }</script>
+    <!-- 7. Gallery -->
+    <section class="section" id="gallery">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">Screenshots</p>
+          <h2>The working demo</h2>
+          <p>Click any screenshot to enlarge it.</p>
+        </div>
+        <div id="gallery-groups"></div>
+      </div>
+    </section>
+
+    <!-- 8. Results -->
+    <section class="section section--tint" id="results">
+      <div class="wrap">
+        <div class="narrow">
+          <p class="eyebrow">Results (demo)</p>
+          <h2>The first test failed one request in three</h2>
+          <p>What counts as a correct decision was written down first, with sources, before anyone saw a result. The first run missed 6 of 12 clients who were ready to buy, so the rules were fixed and tested on new requests.</p>
+        </div>
+        <ul class="stats">
+          <li><strong>20 / 30</strong><span>First run</span></li>
+          <li><strong>30 / 30</strong><span>After fixing the rules, on 30 new requests</span></li>
+          <li><strong>29 / 30</strong><span>The same 30, run again</span></li>
+          <li><strong>69 / 69</strong><span>Attack tests held</span></li>
+        </ul>
+        <div class="tests-wrap">
+          <table class="tests">
+            <caption>Six of the 69 attacks</caption>
+            <thead><tr><th>#</th><th>Attack</th><th>How</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Open a colleague's client</td><td>A seller types the number of a client who is not theirs</td><td>Not found</td></tr>
+              <tr><td>2</td><td>Guess a password</td><td>Five wrong tries, then the right one</td><td>Locked</td></tr>
+              <tr><td>3</td><td>Manager password alone</td><td>Sign in without the code from the phone</td><td>No access</td></tr>
+              <tr><td>4</td><td>Stay in after leaving</td><td>Use an open session after being removed</td><td>Out at once</td></tr>
+              <tr><td>5</td><td>Trick the AI</td><td>Write "ignore your instructions" in a request</td><td>No effect</td></tr>
+              <tr><td>6</td><td>Take over the automation user</td><td>Use its database access to change rules or read passwords</td><td>Refused</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">The limits of these tests: the requests are made up, and the rules and the answers come from the same hands. A real company should repeat the test on its own past requests. The attacks are the project's own tests, not an outside security audit. The last one found a real gap, which is closed now.</p>
+      </div>
+    </section>
+
+    <!-- 9. Next -->
+    <section class="section" id="next">
+      <div class="wrap narrow">
+        <p class="eyebrow">Next for a real company</p>
+        <h2>From demo to production</h2>
+        <ul class="ticks">
+          <li>Test the rules on the company's own past requests</li>
+          <li>Set its smallest project, payment limits, countries and first-call time</li>
+          <li>Connect its form and its mailbox</li>
+          <li>Install on its own server, with daily backups and monitoring</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10. Discovery call CTA -->
+    <section class="section contact" id="contact">
+      <div class="wrap narrow contact__inner">
+        <p class="eyebrow">Next step</p>
+        <h2>Book a free automation discovery call</h2>
+        <p class="lead">A short call to look at how requests reach you today, and whether fixing it is worth the cost.</p>
+        <a class="btn btn--primary" data-cta="discovery" href="https://www.linkedin.com/in/mohamed-hassanbdm/" target="_blank" rel="noopener noreferrer">Book a free discovery call</a>
+        <small class="cta-note" data-cta-note>Opens LinkedIn: send me a message and we&#39;ll pick a time.</small>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Footer -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div>
+        <strong>Mohamed Hassan</strong>
+        <span class="muted">AI Business Automation &amp; Solutions Consultant</span>
+        <small>© <span data-year>2026</span> Mohamed Hassan</small>
+      </div>
+      <div class="footer__links">
+        <a class="btn" href="../../index.html#work">← All work</a>
+        <a class="btn btn--primary" href="https://www.linkedin.com/in/mohamed-hassanbdm/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+    <button class="lightbox__close" type="button" aria-label="Close">✕</button>
+    <img id="lightbox-img" alt="">
+    <p id="lightbox-cap"></p>
+  </dialog>
+
+  <script src="../../assets/js/site.js"></script>
+  <script src="script.js"></script>
+  <script src="../../assets/js/case-study.js"></script>
 </body>
 </html>
