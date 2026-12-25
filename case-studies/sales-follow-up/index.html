@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Lead Qualification &amp; Sales Follow-up | Case study by Mohamed Hassan</title>
-  <meta name="description" content="Case study: a sales follow-up system that tells a team which client to call first and why, with a live demo. Built with n8n, AI, PostgreSQL and a secure web app.">
+  <meta name="description" content="Case study: a sales system that tells a team which client to call first, makes the price offer, and keeps discounts under the manager's control, with a live demo. Built with n8n, AI, PostgreSQL and a secure web app.">
   <meta name="author" content="Mohamed Hassan">
   <meta property="og:type" content="article">
   <meta property="og:title" content="AI Lead Qualification &amp; Sales Follow-up">
-  <meta property="og:description" content="Case study: a sales follow-up system that tells a team which client to call first and why, with a live demo. Built with n8n, AI, PostgreSQL and a secure web app.">
+  <meta property="og:description" content="Case study: a sales system that tells a team which client to call first, makes the price offer, and keeps discounts under the manager's control, with a live demo. Built with n8n, AI, PostgreSQL and a secure web app.">
   <meta property="og:image" content="https://mohamed-hassanbdm.github.io/case-studies/sales-follow-up/images/today.webp">
   <meta property="og:url" content="https://mohamed-hassanbdm.github.io/case-studies/sales-follow-up/">
   <link rel="canonical" href="https://mohamed-hassanbdm.github.io/case-studies/sales-follow-up/">
@@ -44,7 +44,7 @@
         <div class="hero__text">
           <p class="eyebrow">Case study · Sales automation</p>
           <h1>Sales follow-up: know which client to call first</h1>
-          <p class="lead">For companies that get more requests than they can answer well. It reads each request, tells the team who is losing money today and has a budget, and keeps the others warm until they are ready.</p>
+          <p class="lead">For companies that get more requests than they can answer well. It reads each request, tells the team who is losing money today and has a budget, and keeps the others warm until they are ready. Then it makes the price offer, and sends big discounts to the manager.</p>
           <dl class="chips">
             <div class="chip"><dt>Role</dt><dd>Solution designer: sales process, rules and direction. Built with AI tools</dd></div>
             <div class="chip"><dt>Stack</dt><dd>n8n · Google Gemini · PostgreSQL · Node.js web app · Docker</dd></div>
@@ -84,14 +84,14 @@
         <div class="narrow">
           <p class="eyebrow">The solution</p>
           <h2>AI reads. Company rules decide. A person approves.</h2>
-          <p>One place shows the sales team who to call, why, and by when. The manager sees what each decision led to.</p>
+          <p>One place takes the sales team from the first request to the price offer. The manager sees what each decision led to.</p>
         </div>
         <ul class="cards">
-          <li class="card"><span class="card__icon" aria-hidden="true">🎯</span><h3>Who to call first</h3><p>Each request is weighed by budget, need and urgency. The client who loses money now, and can pay, comes first.</p></li>
-          <li class="card"><span class="card__icon" aria-hidden="true">💬</span><h3>Reasons, not a score</h3><p>The seller sees the client's own words behind each decision. If a quote is not in the message, it is thrown away.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">🎯</span><h3>Who to call first, and why</h3><p>The client who loses money now, and can pay, comes first. The seller sees the client's own words behind each decision.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">📄</span><h3>The price offer, ready to send</h3><p>The seller picks items from the company's price list. The system fills in the prices, need, tax, total and terms, and makes the PDF in Arabic or English.</p></li>
           <li class="card"><span class="card__icon" aria-hidden="true">✅</span><h3>A person approves</h3><p>No email leaves before a person reads it. Close calls go to a person too.</p></li>
           <li class="card"><span class="card__icon" aria-hidden="true">🌱</span><h3>Nobody is forgotten</h3><p>Clients who are not ready get up to five short emails, which stop the moment they answer.</p></li>
-          <li class="card"><span class="card__icon" aria-hidden="true">💰</span><h3>Payment terms under control</h3><p>Terms below the company limit go to the manager, with the seller's reason.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">💰</span><h3>Discounts under control</h3><p>A price below the list counts as a discount. Beyond the company limit, it goes to the manager with the seller's reason. The manager accepts, refuses or gives less.</p></li>
           <li class="card"><span class="card__icon" aria-hidden="true">🔐</span><h3>Each seller sees their own</h3><p>Sellers open their own clients only. The manager sees everyone.</p></li>
         </ul>
       </div>
@@ -110,7 +110,8 @@
             <ul>
               <li>The newest or the loudest request gets the first call.</li>
               <li>Clients who are not ready are forgotten.</li>
-              <li>A seller promises easy payment terms to close the deal.</li>
+              <li>Each price offer is written by hand, and the sums with it.</li>
+              <li>A seller lowers a price or promises easy terms, and the manager finds out after the deal.</li>
               <li>Nobody knows why deals were lost.</li>
             </ul>
           </li>
@@ -119,7 +120,8 @@
             <ul>
               <li>The client with a real problem and a budget gets the first call, with a deadline.</li>
               <li>Quiet clients get a planned follow-up, each email approved by a person.</li>
-              <li>Special terms wait for the manager's decision.</li>
+              <li>The offer comes out of the client's page, with the sums done and a date it ends on.</li>
+              <li>Big discounts and special terms wait for the manager's decision.</li>
               <li>Every lost deal has a reason, and the report compares it with the first judgment.</li>
             </ul>
           </li>
@@ -129,6 +131,7 @@
               <li>30 of 30 right decisions on requests it had never seen, then 29 of 30 when run again.</li>
               <li>Full run with real emails: request, decision, approved email, the client's reply, meeting booked.</li>
               <li>69 of 69 attack tests held.</li>
+              <li>A seller could not pass the discount limit, open a colleague's offer, or change an offer after its PDF was made.</li>
               <li>$0.70 of AI cost to judge 500 requests, measured on 60 test requests at Google's paid price in December 2026.</li>
               <li>Backups are encrypted, and a restore was tested.</li>
             </ul>
@@ -137,8 +140,8 @@
             <h3>Value for a real company <span>Expected</span></h3>
             <ul>
               <li>Ready clients hear from a person sooner.</li>
-              <li>Less time spent sorting requests and writing follow-ups.</li>
-              <li>Fewer deals closed on terms the company cannot afford.</li>
+              <li>Less time spent sorting requests, writing follow-ups and preparing offers.</li>
+              <li>Fewer deals closed on discounts or terms the company cannot afford.</li>
               <li>The report counts hours saved only from the company's own numbers.</li>
             </ul>
           </li>
@@ -155,8 +158,8 @@
           <p>It opens in one click, with no sign-up. You get your own copy with made-up clients, and nothing is ever sent.</p>
         </div>
         <ol class="decisions decisions--plain">
-          <li><h3>Be the seller</h3><p>See who to call first and why, then ask for a special payment deal.</p></li>
-          <li><h3>Be the manager</h3><p>Accept or refuse that deal, then read and approve an email the AI wrote.</p></li>
+          <li><h3>Be the seller</h3><p>See who to call first and why, then make a price offer with a discount above your limit.</p></li>
+          <li><h3>Be the manager</h3><p>Accept that discount, refuse it or give less, then read and approve an email the AI wrote.</p></li>
           <li><h3>Be the client</h3><p>Send a request, or try to trick the AI, and see what the system decides.</p></li>
           <li><h3>Be the admin</h3><p>Change how the company sells, and see the next request follow your rule.</p></li>
         </ol>
@@ -208,7 +211,7 @@
         <ol class="decisions">
           <li><h3>The manager chooses</h3><p>Five cases with no single right answer are settings. Each has a suggestion with its reason, and the report shows what the choice led to.</p></li>
           <li><h3>The basics stay fixed</h3><p>Answer fast, and call the client whose problem already costs money before the one who is only curious.</p></li>
-          <li><h3>AI never decides</h3><p>It may only quote the client. Written rules weigh every client the same way.</p></li>
+          <li><h3>AI never decides</h3><p>It may only quote the client. Written rules weigh every client the same way, and no AI touches a price.</p></li>
           <li><h3>Limits live in the database</h3><p>A mistake in the screens still cannot show a seller someone else's client.</p></li>
         </ol>
         <p class="note">Why it needs writing down: at one large financial company, leaders expected two professionals to disagree on the same case 5% to 10% of the time. It was 40% to 60%. <a href="https://knowledge.wharton.upenn.edu/article/nobel-winner-daniel-kahnemans-strategy-firm-can-think-smarter/">Daniel Kahneman, Wharton</a></p>
@@ -266,7 +269,8 @@
         <h2>From demo to production</h2>
         <ul class="ticks">
           <li>Test the rules on the company's own past requests</li>
-          <li>Set its smallest project, payment limits, countries and first-call time</li>
+          <li>Set its price list, smallest project, discount and payment limits, countries and first-call time</li>
+          <li>Write its offer once: look, delivery time, what is not included, and support</li>
           <li>Connect its form and its mailbox</li>
           <li>Install on its own server, with daily backups and monitoring</li>
         </ul>
