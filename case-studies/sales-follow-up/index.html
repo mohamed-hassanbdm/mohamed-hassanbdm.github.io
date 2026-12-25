@@ -87,12 +87,12 @@
           <p>One place takes the sales team from the first request to the price offer. The manager sees what each decision led to.</p>
         </div>
         <ul class="cards">
-          <li class="card"><span class="card__icon" aria-hidden="true">🎯</span><h3>Who to call first, and why</h3><p>The client who loses money now, and can pay, comes first. The seller sees the client's own words behind each decision.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">🎯</span><h3>Who to call first, and why</h3><p>The client who loses money now, and can pay, comes first. The seller sees the client's own words behind each decision. Close calls go to a person.</p></li>
           <li class="card"><span class="card__icon" aria-hidden="true">📄</span><h3>The price offer, ready to send</h3><p>The seller picks items from the company's price list. The system fills in the prices, need, tax, total and terms, and makes the PDF in Arabic or English.</p></li>
-          <li class="card"><span class="card__icon" aria-hidden="true">✅</span><h3>A person approves</h3><p>No email leaves before a person reads it. Close calls go to a person too.</p></li>
-          <li class="card"><span class="card__icon" aria-hidden="true">🌱</span><h3>Nobody is forgotten</h3><p>Clients who are not ready get up to five short emails, which stop the moment they answer.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">✅</span><h3>Follow-up that a person approves</h3><p>Clients who are not ready get up to five short emails. A person reads each one before it leaves, and they stop the moment the client answers.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">🤝</span><h3>Referrals come in too</h3><p>A seller adds a client who came by referral, phone or an event, and keeps that client. The AI reads the seller's note and gives advice only: what looks strong, what is risky, what to ask.</p></li>
           <li class="card"><span class="card__icon" aria-hidden="true">💰</span><h3>Discounts under control</h3><p>A price below the list counts as a discount. Beyond the company limit, it goes to the manager with the seller's reason. The manager accepts, refuses or gives less.</p></li>
-          <li class="card"><span class="card__icon" aria-hidden="true">🔐</span><h3>Each seller sees their own</h3><p>Sellers open their own clients only. The manager sees everyone.</p></li>
+          <li class="card"><span class="card__icon" aria-hidden="true">🔐</span><h3>Each seller sees their own</h3><p>Sellers open their own clients only. When a seller brings a client the company already has, the manager sees both sides and decides who continues.</p></li>
         </ul>
       </div>
     </section>
@@ -110,6 +110,7 @@
             <ul>
               <li>The newest or the loudest request gets the first call.</li>
               <li>Clients who are not ready are forgotten.</li>
+              <li>A client who comes by referral stays in the seller's own phone, and two sellers may work on the same one.</li>
               <li>Each price offer is written by hand, and the sums with it.</li>
               <li>A seller lowers a price or promises easy terms, and the manager finds out after the deal.</li>
               <li>Nobody knows why deals were lost.</li>
@@ -120,6 +121,7 @@
             <ul>
               <li>The client with a real problem and a budget gets the first call, with a deadline.</li>
               <li>Quiet clients get a planned follow-up, each email approved by a person.</li>
+              <li>Referrals are in the same place as every other client, and the report shows which source brings deals.</li>
               <li>The offer comes out of the client's page, with the sums done and a date it ends on.</li>
               <li>Big discounts and special terms wait for the manager's decision.</li>
               <li>Every lost deal has a reason, and the report compares it with the first judgment.</li>
@@ -131,6 +133,7 @@
               <li>30 of 30 right decisions on requests it had never seen, then 29 of 30 when run again.</li>
               <li>Full run with real emails: request, decision, approved email, the client's reply, meeting booked.</li>
               <li>69 of 69 attack tests held.</li>
+              <li>A seller could not take a colleague's client by adding it again. The request went to the manager.</li>
               <li>A seller could not pass the discount limit, open a colleague's offer, or change an offer after its PDF was made.</li>
               <li>$0.70 of AI cost to judge 500 requests, measured on 60 test requests at Google's paid price in December 2026.</li>
               <li>Backups are encrypted, and a restore was tested.</li>
@@ -174,9 +177,9 @@
         <div class="narrow">
           <p class="eyebrow">How it works</p>
           <h2>One database holds the rules and the limits</h2>
-          <p>Requests come in through the company form. n8n reads and judges them, and the sales team works from the web app.</p>
+          <p>Requests come in through the company form, or a seller adds a client by hand. n8n reads and judges them, and the sales team works from the web app.</p>
         </div>
-        <div class="arch" role="img" aria-label="Architecture: the company form sends requests to n8n, which uses AI to read them and stores them in PostgreSQL. The rules in PostgreSQL decide. The web app for the sales team uses the same database. Five n8n workflows handle follow-ups, replies, alerts, sending and the weekly report.">
+        <div class="arch" role="img" aria-label="Architecture: the company form sends requests to n8n, which uses AI to read them and stores them in PostgreSQL. The rules in PostgreSQL decide. The web app for the sales team, where sellers also add their own clients, uses the same database. Five n8n workflows handle follow-ups, replies, alerts, sending and the weekly report.">
           <div class="arch__row">
             <div class="node node--tg"><strong>Company form</strong><span>Client requests</span></div>
             <div class="arrow" aria-hidden="true"></div>
